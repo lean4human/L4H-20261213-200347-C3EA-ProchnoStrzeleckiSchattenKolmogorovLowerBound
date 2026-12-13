@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f31cc94a03a39bff3a308daf084295ab047b6c38d08fa75c02b315817805f06d",
-      "source": {
-        "revision": "258bebe8e44bf436877a99aa118bc4d30135920b",
-        "path": "README.md",
-        "sha256": "e044bec05c6794dbd9517e0811eb59a1ab98af33884060887daf84fb5f2898b8",
-        "authors": [
-          "Joscha Prochno",
-          "Michał Strzelecki"
-        ],
-        "locator": "Page ten, subsection one point three, Conjecture one point five. 第十页，第一节第三小节，猜想一点五。",
-        "prior_credit": "Joscha Prochno and Michał Strzelecki posed the lower bound and obtained the matching upper bound and restricted lower estimates. Trureturing later proved the lower bound over the full conjectured range.\nJoscha Prochno 和 Michał Strzelecki 提出了该下界，并给出了匹配的上界以及受限范围内的下界。Trureturing 随后证明了猜想全部范围内的下界。"
-      },
       "reading": {
         "en": {
           "statement": "For every pair of exponents $0<q\\le 1$ and $q\\le p\\le\\infty$, does there exist a constant $c_{p,q}>0$ depending only on $p$ and $q$ such that, for every positive integer $N$ and every integer $1\\le n\\le N^2$, the identity embedding satisfies the following bound?\n$$\nd_n(S_p^N\\hookrightarrow S_q^N)\\ge c_{p,q}\n\\left(\\max\\left\\{1,\\frac{N^2-n+1}{N}\\right\\}\\right)^{1/q-1/p}.\n$$",
@@ -36,7 +23,44 @@
           "title": "Schatten 类嵌入的 Kolmogorov 数的 Prochno–Strzelecki 猜想",
           "value": "该下界补全了目标空间为拟巴拿赫空间时实 Schatten 类嵌入的 Kolmogorov 数的量级估计，并对整个指标范围统一成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The range includes equal exponents, the infinite source exponent, size one, and both end indices. The zero size is excluded by the index constraints.",
+        "correspondence": {
+          "conclusion": "A positive constant times the stated power of the maximum is a lower bound for the Kolmogorov number.",
+          "correspondence": "The Lean constant appears before the matrix size and index. The real division uses the positive size, and strict subspace dimension is preserved.",
+          "definitions": "The two Schatten gauges on the real matrix space define the source ball and the target distance. The three nested extrema give the Kolmogorov number.",
+          "hypotheses": "The source exponent is at least the positive target exponent, which is at most one. The positive index is at most the square of the matrix size.",
+          "reviewer": "site-review-WgMToufJaYFbXnoNUlqmk-vWSHwJyZzs9VKCunHY4Y0",
+          "scope": "The target formalizes the whole original lower estimate, including the target exponent one and the infinite source exponent.",
+          "source_statement": "Page ten of the March 2021 preprint states Conjecture One Point Five for the real Schatten identity with positive target exponent at most one."
+        },
+        "dependencies": "The target uses Mathlib matrix singular values, the Euclidean operator norm, real powers, and extrema over the specified nonempty families.",
+        "domains": "The matrices and subspaces are real. A finite source exponent is positive by the exponent order, and the target exponent is a positive real number.",
+        "evidence": {
+          "audit_sha256": "2563d6d407f4d2de10e6554f760a0a875bc8b329028489dc2105a5c5d3859059",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cccd8e2cb30fef9aa9a7a5df85b482b75f56160d18b07bc8470fd34161d38d6d"
+        },
+        "nonvacuity": "There are admissible exponent pairs and indices. The source ball and subspace choices contain zero, and the lower-bound scale is positive.",
+        "preparer": "site-publication-258bebe8e44bf436877a99aa118bc4d30135920b",
+        "reviewer": "site-review-WgMToufJaYFbXnoNUlqmk-vWSHwJyZzs9VKCunHY4Y0",
+        "source_sha256": "e044bec05c6794dbd9517e0811eb59a1ab98af33884060887daf84fb5f2898b8",
+        "target_digest": "f31cc94a03a39bff3a308daf084295ab047b6c38d08fa75c02b315817805f06d"
+      },
+      "source": {
+        "authors": [
+          "Joscha Prochno",
+          "Michał Strzelecki"
+        ],
+        "locator": "Page ten, subsection one point three, Conjecture one point five. 第十页，第一节第三小节，猜想一点五。",
+        "path": "README.md",
+        "prior_credit": "Joscha Prochno and Michał Strzelecki posed the lower bound and obtained the matching upper bound and restricted lower estimates. Trureturing later proved the lower bound over the full conjectured range.\nJoscha Prochno 和 Michał Strzelecki 提出了该下界，并给出了匹配的上界以及受限范围内的下界。Trureturing 随后证明了猜想全部范围内的下界。",
+        "revision": "258bebe8e44bf436877a99aa118bc4d30135920b",
+        "sha256": "e044bec05c6794dbd9517e0811eb59a1ab98af33884060887daf84fb5f2898b8"
+      },
+      "state": "ready",
+      "target_digest": "f31cc94a03a39bff3a308daf084295ab047b6c38d08fa75c02b315817805f06d"
     }
   }
 }
