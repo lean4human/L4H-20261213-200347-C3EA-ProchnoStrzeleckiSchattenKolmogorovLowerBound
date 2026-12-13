@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Target exponent one, equal finite exponents, and the infinite source exponent are included. A zero target exponent is excluded by strict positivity.",
+      "clause": "exponent-domain",
+      "conclusion": "Every pair satisfying these hypotheses must admit the lower estimate stated in the manuscript.",
+      "definitions": "The source exponent is either a real number or the separate infinite endpoint. The target exponent is a real number.",
+      "dependencies": "The order conditions use the real order and the two branches of wishpoolSchattenAtLeast.",
+      "hypotheses": "The target exponent is strictly positive and at most one. In the finite source branch, the target exponent is at most the source exponent and implies its positivity.",
+      "nonvacuity": "The pair with both exponents equal to one is admissible, as is the infinite source exponent with target exponent one half.",
+      "quantifiers": "Both exponents are universally quantified. The finite target exponent and the finite or infinite source exponent are fixed before the constant is chosen.",
+      "scope_and_credit": "These are the exponent restrictions of Prochno and Strzelecki's Conjecture One Point Five on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent one gives the nuclear norm. The zero-based sum of length equal to the matrix size corresponds to the one-based sum printed in the paper.",
+      "clause": "finite-schatten-gauge",
+      "conclusion": "The same gauge definition controls membership in the finite source ball and measures differences in the target.",
+      "definitions": "The matrix acts on real Euclidean space. The gauge uses the unnormalized sum of the singular values raised to the exponent, followed by its reciprocal power.",
+      "dependencies": "The definition uses the Mathlib singular values of the linear map associated to the matrix, a finite sum, and real powers.",
+      "hypotheses": "Positivity holds for the target exponent by hypothesis and for a finite source exponent by its lower bound by the target exponent.",
+      "nonvacuity": "The zero matrix has gauge zero at every admissible finite exponent and is included in the closed unit ball.",
+      "quantifiers": "The gauge definition applies to every real square matrix of the fixed size and to each finite positive exponent used by the target.",
+      "scope_and_credit": "Sections One Point One and Two Point Four of the original preprint define this real unnormalized Schatten gauge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The infinite source endpoint is represented directly by a constructor with its own gauge and reciprocal definitions.",
+      "clause": "infinite-schatten-gauge",
+      "conclusion": "The source ball then uses the operator norm and the power of the lower-bound scale becomes the reciprocal of the target exponent.",
+      "definitions": "The scoped matrix norm is the Euclidean operator norm. The separate reciprocal definition sets the infinite reciprocal to zero.",
+      "dependencies": "The infinity branch uses the Mathlib Euclidean matrix operator norm scope and the explicit reciprocal definition in Target.",
+      "hypotheses": "The source comparison succeeds in the infinite branch. The target exponent remains finite, positive, and at most one.",
+      "nonvacuity": "The zero matrix has operator norm zero, and the identity matrix of any positive size has operator norm one.",
+      "quantifiers": "The infinite branch applies to the source gauge for every matrix of the fixed positive size.",
+      "scope_and_credit": "The infinite Schatten gauge comes from Section Two Point Four, and the infinite source endpoint occurs in Conjecture One Point Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the zero subspace is the only choice. At the largest index all eligible subspaces are proper.",
+      "clause": "kolmogorov-number",
+      "conclusion": "The identity sends the source matrix to itself, so the inner expression is precisely its difference from a subspace matrix measured in the target gauge.",
+      "definitions": "A real submodule of the matrix space represents a real linear subspace of the codomain. The source ball uses a non-strict gauge bound by one.",
+      "dependencies": "The real extrema use nonempty index sets. Inner distances are bounded below by zero and bounded above by taking the zero approximation.",
+      "hypotheses": "The real dimension of the subspace is strictly below the positive index. The source and target are the same underlying matrix space with their respective gauges.",
+      "nonvacuity": "The zero subspace is eligible and both the source ball and every eligible subspace contain zero. The target gauge on the compact source ball bounds the widths above.",
+      "quantifiers": "The outer infimum ranges over eligible subspaces, the supremum over the source unit ball, and the inner infimum over matrices in the chosen subspace.",
+      "scope_and_credit": "This specializes the alternative definition of the Kolmogorov number in Section One Point One of the original preprint to the real Schatten identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness applies simultaneously to the smallest and largest index of each positive matrix size.",
+      "clause": "uniform-positive-constant",
+      "conclusion": "A single constant at fixed exponents multiplies the stated scale in every lower-bound inequality.",
+      "definitions": "The comparison notation on page twelve lets the implicit positive constant depend on the two subscripts, namely the two exponents.",
+      "dependencies": "The target puts the conjunction of witness positivity and the universal inequalities under the same real existential binder.",
+      "hypotheses": "The constant must be strictly positive, and the same witness is carried through all admissible matrix sizes and indices.",
+      "nonvacuity": "A zero constant is ruled out by strict positivity, and at matrix size one there is an admissible index for every allowed pair of exponents.",
+      "quantifiers": "A positive real constant is chosen after the two exponents and before the universal matrix size and index.",
+      "scope_and_credit": "Section Two Point One supplies the interpretation of the constant in the original authors' lower comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero size has no admissible index. The size one has exactly the index one, and the top index makes the natural numerator equal to one.",
+      "clause": "size-and-index",
+      "conclusion": "The estimate covers each integer index in the whole stated range, including both endpoints, for every positive matrix size.",
+      "definitions": "The dimension of all real square matrices equals the square of the matrix size, and the width index runs through that ambient dimension.",
+      "dependencies": "The bound on the index prevents truncation in the natural subtraction and guarantees a nonzero real denominator.",
+      "hypotheses": "The index is at least one and at most the square of the size. These conditions imply that the matrix size is positive.",
+      "nonvacuity": "Every positive size admits index one, and the size one already gives a concrete instance of the universal inequality.",
+      "quantifiers": "Every natural matrix size and index satisfying the two index inequalities is covered after the positive constant is fixed.",
+      "scope_and_credit": "The full index range belongs to Conjecture One Point Five. The restricted lower estimates in Proposition Four Point Three are prior context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal finite exponents the scale has power zero. At the top index the maximum is one, and at infinite source exponent the subtracted reciprocal is zero.",
+      "clause": "lower-bound",
+      "conclusion": "The manuscript places the Kolmogorov number on the greater side. Lean places the positive constant times the scale on the lesser side.",
+      "definitions": "The scale is the maximum of one and the remaining dimension count divided by matrix size, raised to the target reciprocal minus the source reciprocal.",
+      "dependencies": "The calculation uses natural dimension arithmetic, real division and powers, the source reciprocal, and the defined Kolmogorov number.",
+      "hypotheses": "The index inequalities keep the dimension count positive. The exponent order makes the real power exponent nonnegative.",
+      "nonvacuity": "The maximum is at least one, so its real power is positive. The strictly positive witness makes this a substantive lower bound.",
+      "quantifiers": "The inequality holds for every allowed size and index at the fixed exponents and with the previously chosen positive constant.",
+      "scope_and_credit": "The lower bound is the original authors' Conjecture One Point Five. The fixed Trureturing theorem proves that bound for its full conjectured range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cccd8e2cb30fef9aa9a7a5df85b482b75f56160d18b07bc8470fd34161d38d6d",
+  "repository": "lean4human/L4H-20261213-200347-C3EA-ProchnoStrzeleckiSchattenKolmogorovLowerBound",
+  "reviewer_operation": "site-review-WgMToufJaYFbXnoNUlqmk-vWSHwJyZzs9VKCunHY4Y0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture One Point Five on page ten supplies all exponent and index ranges and the scale of the lower inequality. The definitions on pages three and fourteen give the real matrix space, the Schatten gauges and the Kolmogorov number. Page twelve fixes the dependence of the positive comparison constant. The clauses cover the complete lower estimate including equal exponents and the infinite source endpoint. Proposition Four Point Three already covers the matching upper estimate, the full target exponent one case and a restricted lower estimate for target exponents below one. Prochno and Strzelecki posed the full lower estimate and the pinned Trureturing theorem proves it.",
+  "source_digest": "e044bec05c6794dbd9517e0811eb59a1ab98af33884060887daf84fb5f2898b8",
+  "target_id": "proposition"
+}
