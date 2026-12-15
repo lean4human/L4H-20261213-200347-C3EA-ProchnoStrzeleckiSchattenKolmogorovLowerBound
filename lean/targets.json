@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "f31cc94a03a39bff3a308daf084295ab047b6c38d08fa75c02b315817805f06d",
+      "target_digest": "e60fc62558e0cb8ea35655271d060f673a4446e8bbe818c63d4eff5670a6d671",
       "source": {
-        "revision": "258bebe8e44bf436877a99aa118bc4d30135920b",
+        "revision": "3afdfbc7d8ba50b1ad4eee453374e0754c7bd51f",
         "path": "README.md",
-        "sha256": "e044bec05c6794dbd9517e0811eb59a1ab98af33884060887daf84fb5f2898b8",
+        "sha256": "20bb8f51f4ec724400c9504b2df7e72370c1b6609550d88f29a7dad5af0cc4b1",
         "authors": [
           "Joscha Prochno",
           "Michał Strzelecki"
