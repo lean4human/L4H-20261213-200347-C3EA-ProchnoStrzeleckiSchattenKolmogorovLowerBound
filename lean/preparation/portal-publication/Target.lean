@@ -8,7 +8,7 @@ inductive WishpoolSchattenExponent
 
 private abbrev WishpoolSchattenMatrix (N : ℕ) := Matrix (Fin N) (Fin N) ℝ
 
-private def wishpoolSchattenReciprocal : WishpoolSchattenExponent → ℝ
+private noncomputable def wishpoolSchattenReciprocal : WishpoolSchattenExponent → ℝ
   | .finite p => 1 / p
   | .infinity => 0
 
