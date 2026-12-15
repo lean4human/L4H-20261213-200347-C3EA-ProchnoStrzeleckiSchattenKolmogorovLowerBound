@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of exponents $0<q\\le 1$ and $q\\le p\\le\\infty$",
+      "id": "exponent-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : WishpoolSchattenExponent) (q : ℝ), 0 < q → q ≤ 1 → wishpoolSchattenAtLeast q p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a constant $c_{p,q}>0$ depending only on $p$ and $q$ such that, for every positive integer $N$ and every integer $1\\le n\\le N^2$",
+      "id": "uniform-constant-and-indices",
+      "lean_fragment": "    ∃ c : ℝ, 0 < c ∧ ∀ N n : ℕ, 1 ≤ n → n ≤ N ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_r^N$ be the space of all real $N\\times N$ matrices with the unnormalized Schatten gauge. For finite $r>0$, set $\\|A\\|_{S_r}=(\\sum_{j=1}^N\\sigma_j(A)^r)^{1/r}$, where $\\sigma_j(A)$ are the singular values. At $r=\\infty$, use the Euclidean operator norm and the convention $1/\\infty=0$.",
+      "id": "real-schatten-gauges",
+      "lean_fragment": "private abbrev WishpoolSchattenMatrix (N : ℕ) := Matrix (Fin N) (Fin N) ℝ\n\nprivate noncomputable def wishpoolSchattenReciprocal : WishpoolSchattenExponent → ℝ\n  | .finite p => 1 / p\n  | .infinity => 0\n\nprivate def wishpoolSchattenAtLeast (q : ℝ) : WishpoolSchattenExponent → Prop\n  | .finite p => q ≤ p\n  | .infinity => True\n\nprivate noncomputable def wishpoolSchattenSingularValue {N : ℕ}\n    (A : WishpoolSchattenMatrix N) (j : ℕ) : ℝ :=\n  ((Matrix.toEuclideanCLM (n := Fin N) (𝕜 := ℝ) A).toLinearMap.singularValues j : ℝ)\n\nprivate noncomputable def wishpoolSchattenGauge {N : ℕ} :\n    WishpoolSchattenExponent → WishpoolSchattenMatrix N → ℝ\n  | .finite p => fun A => (∑ j ∈ Finset.range N, wishpoolSchattenSingularValue A j ^ p) ^ (1 / p)\n  | .infinity => fun A => ‖A‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the identity embedding, its Kolmogorov number is\n$$\nd_n(S_p^N\\hookrightarrow S_q^N)\n= \\inf_{\\substack{F\\le\\mathbb R^{N\\times N}\\\\\\dim_{\\mathbb R}F<n}}\n  \\ \\sup_{\\|A\\|_{S_p}\\le 1}\\ \\inf_{B\\in F}\\|A-B\\|_{S_q},\n$$\nwhere $F$ ranges over real linear subspaces.",
+      "id": "kolmogorov-number",
+      "lean_fragment": "private def wishpoolSchattenUnitBall (N : ℕ) (p : WishpoolSchattenExponent) :\n    Set (WishpoolSchattenMatrix N) :=\n  {A | wishpoolSchattenGauge p A ≤ 1}\n\nprivate noncomputable def wishpoolKolmogorovNumber (N n : ℕ)\n    (p : WishpoolSchattenExponent) (q : ℝ) : ℝ :=\n  ⨅ F : {F : Submodule ℝ (WishpoolSchattenMatrix N) // Module.finrank ℝ F < n},\n    ⨆ A : wishpoolSchattenUnitBall N p,\n      ⨅ B : F.1,\n        wishpoolSchattenGauge (.finite q)\n          ((A : WishpoolSchattenMatrix N) - (B : WishpoolSchattenMatrix N))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nd_n(S_p^N\\hookrightarrow S_q^N)\\ge c_{p,q}\n\\left(\\max\\left\\{1,\\frac{N^2-n+1}{N}\\right\\}\\right)^{1/q-1/p}.\n$$",
+      "id": "lower-bound-en",
+      "lean_fragment": "      c * (max 1 ((N ^ 2 - n + 1 : ℕ) / (N : ℝ))) ^ (1 / q - wishpoolSchattenReciprocal p) ≤\n        wishpoolKolmogorovNumber N n p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每一组满足 $0<q\\le 1$ 和 $q\\le p\\le\\infty$ 的指数，是否存在仅依赖于 $p$ 和 $q$ 的常数 $c_{p,q}>0$，使得对每个正整数 $N$ 和每个满足 $1\\le n\\le N^2$ 的整数 $n$，恒等嵌入都满足以下下界？\n$$\nd_n(S_p^N\\hookrightarrow S_q^N)\\ge c_{p,q}\n\\left(\\max\\left\\{1,\\frac{N^2-n+1}{N}\\right\\}\\right)^{1/q-1/p}.\n$$",
+      "id": "lower-bound-zh",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : WishpoolSchattenExponent) (q : ℝ), 0 < q → q ≤ 1 → wishpoolSchattenAtLeast q p →\n    ∃ c : ℝ, 0 < c ∧ ∀ N n : ℕ, 1 ≤ n → n ≤ N ^ 2 →\n      c * (max 1 ((N ^ 2 - n + 1 : ℕ) / (N : ℝ))) ^ (1 / q - wishpoolSchattenReciprocal p) ≤\n        wishpoolKolmogorovNumber N n p q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3afdfbc7d8ba50b1ad4eee453374e0754c7bd51f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the full lower bound for real matrices. It requires a positive constant at each admissible exponent pair that works across all sizes and indices.",
+      "credit": "Joscha Prochno and Michał Strzelecki posed Conjecture 1.5 in the March 2021 preprint and gave the matching upper bound and partial lower results in Proposition 4.3. The pinned Trureturing module is cited for the subsequent full-range proof.",
+      "motivation": "The known upper estimate gives the scale of the Kolmogorov numbers of real Schatten class embeddings. Conjecture 1.5 asks for the corresponding lower bound when the target exponent is at most one.",
+      "statement": "For every pair of exponents $0<q\\le 1$ and $q\\le p\\le\\infty$, does there exist a constant $c_{p,q}>0$ depending only on $p$ and $q$ such that, for every positive integer $N$ and every integer $1\\le n\\le N^2$, the identity embedding satisfies the following bound?\n$$\nd_n(S_p^N\\hookrightarrow S_q^N)\\ge c_{p,q}\n\\left(\\max\\left\\{1,\\frac{N^2-n+1}{N}\\right\\}\\right)^{1/q-1/p}.\n$$",
+      "title": "Prochno–Strzelecki Conjecture on Kolmogorov Numbers of Schatten Class Embeddings"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题陈述了实矩阵情形的完整下界。对每组允许的指数，一个仅依赖于这组指数的正数常数须适用于所有矩阵阶数及指标。",
+      "credit": "Joscha Prochno 和 Michał Strzelecki 在 2021 年 3 月预印本中提出猜想一点五，并在命题四点三给出匹配的上界和部分情形的下界。固定版本的 Trureturing 模块是随后完整下界证明的出处。",
+      "motivation": "已知的上界给出了实 Schatten 类嵌入的 Kolmogorov 数的量级。猜想一点五要求在目标指数不超过一时给出相匹配的下界。",
+      "statement": "对每一组满足 $0<q\\le 1$ 和 $q\\le p\\le\\infty$ 的指数，是否存在仅依赖于 $p$ 和 $q$ 的常数 $c_{p,q}>0$，使得对每个正整数 $N$ 和每个满足 $1\\le n\\le N^2$ 的整数 $n$，恒等嵌入都满足以下下界？\n$$\nd_n(S_p^N\\hookrightarrow S_q^N)\\ge c_{p,q}\n\\left(\\max\\left\\{1,\\frac{N^2-n+1}{N}\\right\\}\\right)^{1/q-1/p}.\n$$",
+      "title": "Schatten 类嵌入的 Kolmogorov 数的 Prochno–Strzelecki 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-200347-C3EA-ProchnoStrzeleckiSchattenKolmogorovLowerBound",
+  "review_scope": {
+    "boundary_cases": "The admissible domain includes q = 1, p = q, finite p below one, p = infinity, N = 1, n = 1 and n = N². The positive index range both prevents truncated subtraction and precludes a zero denominator.",
+    "correspondence": {
+      "conclusion": "There is a positive c depending only on p,q with d_n at least c times max(1,(N² − n + 1)/N) to the power 1/q − 1/p.",
+      "correspondence": "The two language displays agree exactly, and the quantifiers, gauges, nested extrema and bound agree with the Lean definition. Compared with the previous stable target at 258bebe8e44bf436877a99aa118bc4d30135920b, line 11 adds only the noncomputable modifier to wishpoolSchattenReciprocal.",
+      "definitions": "Real square matrices, the unnormalized Schatten gauges and the identity-embedding Kolmogorov number follow §1.1 and §2.4. At infinity the Euclidean operator norm is used and the reciprocal is zero.",
+      "hypotheses": "0 < q ≤ 1, q ≤ p ≤ infinity and 1 ≤ n ≤ N² with N a positive integer. In Lean 1 ≤ n ≤ N² forces N positive and the finite p is positive by 0 < q ≤ p.",
+      "reviewer": "site-review-K8Cq_TNVxgGj7D8f5Ut0xqCn5URyj7jW0ETOQjjApTQ",
+      "scope": "The original conjecture is the registration source. The reference to Proposition 4.3 supplies the upper bound and partial lower estimates as context. The Trureturing theorem at the pinned module and line range supplies prior-solution credit, as described in the fixed dossier.",
+      "source_statement": "Prochno and Strzelecki, arXiv:2103.13050v1, page 10, §1.3, Conjecture 1.5. The frozen English and Chinese statements each give its full lower estimate."
+    },
+    "dependencies": "The historical CI run 49159315859, job 151224209604 on c0387b5976e35129c02281fd935918643fbb93a4, failed on Target.lean:11:12 during target statement extraction with lean.dependsOnNoncomputable for Real.instDivInvMonoid. The added modifier addresses that diagnostic. The review assesses source correspondence and the textual repair against the historical CI evidence.",
+    "domains": "The source p has finite-real and infinity cases, q is finite real, N and n are naturals with the stated positive range, and the ambient matrix and subspace scalars are real.",
+    "nonvacuity": "Each N ≥ 1 admits n = 1 and each valid n admits the zero subspace. Each subspace and the source unit ball contain zero. Nonnegativity and the finite p-to-q gauge bound control the real extrema. The positive c condition excludes the zero witness.",
+    "preparer": "site-publication-3afdfbc7d8ba50b1ad4eee453374e0754c7bd51f",
+    "reviewer": "site-review-K8Cq_TNVxgGj7D8f5Ut0xqCn5URyj7jW0ETOQjjApTQ",
+    "source_sha256": "20bb8f51f4ec724400c9504b2df7e72370c1b6609550d88f29a7dad5af0cc4b1",
+    "target_digest": "e60fc62558e0cb8ea35655271d060f673a4446e8bbe818c63d4eff5670a6d671"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joscha Prochno",
+      "Michał Strzelecki"
+    ],
+    "locator": "Page ten, subsection one point three, Conjecture one point five. 第十页，第一节第三小节，猜想一点五。",
+    "path": "README.md",
+    "prior_credit": "Joscha Prochno and Michał Strzelecki posed the lower bound and obtained the matching upper bound and restricted lower estimates. Trureturing later proved the lower bound over the full conjectured range.\nJoscha Prochno 和 Michał Strzelecki 提出了该下界，并给出了匹配的上界以及受限范围内的下界。Trureturing 随后证明了猜想全部范围内的下界。",
+    "revision": "3afdfbc7d8ba50b1ad4eee453374e0754c7bd51f",
+    "sha256": "20bb8f51f4ec724400c9504b2df7e72370c1b6609550d88f29a7dad5af0cc4b1"
+  },
+  "source_digest": "20bb8f51f4ec724400c9504b2df7e72370c1b6609550d88f29a7dad5af0cc4b1",
+  "sources": {
+    "README.md": {
+      "sha256": "20bb8f51f4ec724400c9504b2df7e72370c1b6609550d88f29a7dad5af0cc4b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix.Norms.L2Operator\n\ninductive WishpoolSchattenExponent\n  | finite (p : ℝ)\n  | infinity\n\nprivate abbrev WishpoolSchattenMatrix (N : ℕ) := Matrix (Fin N) (Fin N) ℝ\n\nprivate noncomputable def wishpoolSchattenReciprocal : WishpoolSchattenExponent → ℝ\n  | .finite p => 1 / p\n  | .infinity => 0\n\nprivate def wishpoolSchattenAtLeast (q : ℝ) : WishpoolSchattenExponent → Prop\n  | .finite p => q ≤ p\n  | .infinity => True\n\nprivate noncomputable def wishpoolSchattenSingularValue {N : ℕ}\n    (A : WishpoolSchattenMatrix N) (j : ℕ) : ℝ :=\n  ((Matrix.toEuclideanCLM (n := Fin N) (𝕜 := ℝ) A).toLinearMap.singularValues j : ℝ)\n\nprivate noncomputable def wishpoolSchattenGauge {N : ℕ} :\n    WishpoolSchattenExponent → WishpoolSchattenMatrix N → ℝ\n  | .finite p => fun A => (∑ j ∈ Finset.range N, wishpoolSchattenSingularValue A j ^ p) ^ (1 / p)\n  | .infinity => fun A => ‖A‖\n\nprivate def wishpoolSchattenUnitBall (N : ℕ) (p : WishpoolSchattenExponent) :\n    Set (WishpoolSchattenMatrix N) :=\n  {A | wishpoolSchattenGauge p A ≤ 1}\n\nprivate noncomputable def wishpoolKolmogorovNumber (N n : ℕ)\n    (p : WishpoolSchattenExponent) (q : ℝ) : ℝ :=\n  ⨅ F : {F : Submodule ℝ (WishpoolSchattenMatrix N) // Module.finrank ℝ F < n},\n    ⨆ A : wishpoolSchattenUnitBall N p,\n      ⨅ B : F.1,\n        wishpoolSchattenGauge (.finite q)\n          ((A : WishpoolSchattenMatrix N) - (B : WishpoolSchattenMatrix N))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : WishpoolSchattenExponent) (q : ℝ), 0 < q → q ≤ 1 → wishpoolSchattenAtLeast q p →\n    ∃ c : ℝ, 0 < c ∧ ∀ N n : ℕ, 1 ≤ n → n ≤ N ^ 2 →\n      c * (max 1 ((N ^ 2 - n + 1 : ℕ) / (N : ℝ))) ^ (1 / q - wishpoolSchattenReciprocal p) ≤\n        wishpoolKolmogorovNumber N n p q\n",
+    "state": "preparing",
+    "target_digest": "e60fc62558e0cb8ea35655271d060f673a4446e8bbe818c63d4eff5670a6d671"
+  },
+  "target_id": "proposition"
+}

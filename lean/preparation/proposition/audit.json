@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes q = 1, p = q, p below one when q ≤ p, and p = infinity.",
+      "clause": "exponent-range",
+      "conclusion": "Both branches of p receive the same stated lower-bound obligation under their corresponding hypotheses.",
+      "definitions": "WishpoolSchattenExponent has one constructor for finite real p and one for infinity. wishpoolSchattenAtLeast checks q ≤ p for the finite constructor and returns True at infinity.",
+      "dependencies": "Target.lean lines 5–17 give the two constructor cases and their reciprocal and ordering conventions.",
+      "hypotheses": "0 < q and q ≤ 1 are explicit. In the finite branch q ≤ p implies p > 0. In the infinity branch q ≤ p holds automatically.",
+      "nonvacuity": "The finite pair p = q = 1 is admissible, as is p = infinity with q = 1.",
+      "quantifiers": "The target quantifies over a source exponent p and a real target exponent q before choosing any constant.",
+      "scope_and_credit": "This is the exponent range of the March 2021 preprint, §1.3, Conjecture 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 1 gives n = 1. For every N ≥ 1 both n = 1 and n = N² are included.",
+      "clause": "uniform-constant-and-indices",
+      "conclusion": "One positive c at each admissible pair p,q works simultaneously for every admissible N,n.",
+      "definitions": "N is the side length of the real square matrices. n is the one-based Kolmogorov number index.",
+      "dependencies": "The index constraints use natural arithmetic. The displayed denominator and final inequality use real arithmetic.",
+      "hypotheses": "The conjunction requires c > 0. The implications require 1 ≤ n ≤ N², which forces N ≥ 1 and ensures N² − n + 1 ≥ 1.",
+      "nonvacuity": "For every N ≥ 1 the choice n = 1 meets both hypotheses. A zero constant cannot witness the existential.",
+      "quantifiers": "The existential positive real c is inside the p,q scope and outside both natural-number quantifiers for N and n.",
+      "scope_and_credit": "Conjecture 1.5 and the dossier require uniformity throughout the full index range at fixed p,q.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite gauge also applies when p or q is below one. At infinity the Euclidean operator norm applies. Zero singular values contribute zero at positive finite r.",
+      "clause": "real-schatten-gauges",
+      "conclusion": "The source unit ball and target residual gauge have the definitions used in §1.1 and §2.4 of the paper.",
+      "definitions": "The carrier is Matrix (Fin N) (Fin N) ℝ. Matrix.toEuclideanCLM supplies singular values of the associated Euclidean operator, with Finset.range N using zero-based indices for the N terms. The finite gauge sums their p-th powers without normalization and takes the 1/p power. The L2Operator-scoped matrix norm supplies the infinity gauge. The reciprocal is zero at infinity.",
+      "dependencies": "Target.lean imports Mathlib and opens BigOperators and Matrix.Norms.L2Operator. The reciprocal definition is noncomputable for real division.",
+      "hypotheses": "The theorem uses the finite gauge only at positive finite p and q. The scoped operator norm is used at p = infinity.",
+      "nonvacuity": "The real matrix carrier contains the zero matrix and the gauges give it value zero. At N = 1 all these gauges give the absolute value of the sole entry.",
+      "quantifiers": "The carrier and gauge definitions apply to each matrix size and each admissible finite exponent or infinity.",
+      "scope_and_credit": "The English definitions in README.md and their Chinese counterparts in admin.json use the same real unnormalized gauges and infinity convention as the fixed paper and dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 only the zero subspace is admissible. At n = N² every proper real subspace is admissible.",
+      "clause": "kolmogorov-number",
+      "conclusion": "The nested real infimum, supremum, and infimum compute the Kolmogorov number specified in §1.1 of the fixed paper.",
+      "definitions": "F is a real Submodule of the same matrix carrier, A has source gauge at most one, and B belongs to F. The residual is A − B because the embedding is the identity. Its gauge uses the finite target exponent q.",
+      "dependencies": "Target.lean uses finite-dimensional real matrix submodules, Mathlib conditional infima and suprema on ℝ, and the Schatten gauge definitions.",
+      "hypotheses": "Module.finrank ℝ F < n expresses the strict dimension restriction. The source ball is closed by the inequality ≤ 1.",
+      "nonvacuity": "The zero subspace is admissible for n ≥ 1, the source ball contains zero, and each subspace contains zero. Residual gauges are nonnegative and B = 0 bounds the distance by the target gauge of A. The latter is bounded on the p-unit ball by N raised to 1/q − 1/p, including p = infinity.",
+      "quantifiers": "An infimum over admissible real subspaces precedes a supremum over the source p-unit ball, followed by an infimum over elements of each given subspace.",
+      "scope_and_credit": "This is the identity specialization of the paper’s equivalent definition of d_n. The English and Chinese admin assumptions use the same order of extrema and strict dimension bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base is N at n = 1 and one at n = N². The exponent is zero at p = q and 1/q at p = infinity.",
+      "clause": "lower-bound-en",
+      "conclusion": "README.md puts the Kolmogorov number on the left with ≥. Lean places it on the right with ≤ and expresses the same bound.",
+      "definitions": "The left-hand side of the Lean inequality is c times the real power of max(1, (N² − n + 1)/N), with exponent 1/q − 1/p. The right-hand side is the Kolmogorov number.",
+      "dependencies": "Uses the reciprocal on WishpoolSchattenExponent, natural arithmetic for N² − n + 1, and real division and real powers for the lower bound.",
+      "hypotheses": "On the admitted indices the subtraction on ℕ is exact and the division is by the positive real cast of N. The base is at least one.",
+      "nonvacuity": "All admissible pairs and index ranges are present, with a positive constant and a strictly positive base.",
+      "quantifiers": "The inequality holds at each admissible N,n with the positive c already chosen for p,q.",
+      "scope_and_credit": "The bound is exactly the original lower estimate of Conjecture 1.5. Proposition 4.3 supplies the matching upper bound and restricted lower results. The later full-range lower bound is credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Chinese scope includes q = 1, p = q, p = infinity, and both ends of the index interval.",
+      "clause": "lower-bound-zh",
+      "conclusion": "The Chinese lower inequality agrees with the registered Lean proposition in direction, coefficient, base, and exponent.",
+      "definitions": "恒等嵌入 is the identity embedding. The Chinese display writes the identical d_n, max expression, factor c_{p,q}, and exponent 1/q − 1/p as the English display.",
+      "dependencies": "The Chinese admin translation reproduces this README passage and supplies the same singular-value gauge, real subspace distance and reciprocal convention.",
+      "hypotheses": "The Chinese text explicitly includes 0 < q ≤ 1, q ≤ p ≤ infinity, N positive and 1 ≤ n ≤ N².",
+      "nonvacuity": "The same admissible examples q = p = 1 or p = infinity with q = 1, and N = n = 1, apply in the Chinese statement.",
+      "quantifiers": "The Chinese prose quantifies over each admissible pair, then asserts existence of a positive constant depending only on p,q, then quantifies over the positive size and all admissible indices.",
+      "scope_and_credit": "The Chinese source identifies the same Conjecture 1.5. The bilingual attribution credits the conjecture and partial estimates to Prochno and Strzelecki and the full lower bound to Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28e5e2d19e6c0fc1d67cdfefbfc518a40803a3d29d61b350c2b29dd76baa0121",
+  "repository": "lean4human/L4H-20261213-200347-C3EA-ProchnoStrzeleckiSchattenKolmogorovLowerBound",
+  "reviewer_operation": "site-review-K8Cq_TNVxgGj7D8f5Ut0xqCn5URyj7jW0ETOQjjApTQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed March 2021 preprint gives the conjecture on page 10 and defines the gauges and Kolmogorov number in §1.1 and §2.4. The English and Chinese texts independently include the entire admissible real exponent and index range. Their common max expression, exponent and inequality direction match the source. The definitions, uniform positive constant, and nested extrema exhaust the statement in the frozen Lean proposition. Its sole textual change adds noncomputable to the reciprocal declaration, retaining both cases and their values. Proposition 4.3 is correctly cited as background for the matching upper bound and partial lower results. The fixed dossier describes the pinned Trureturing result as a later proof across the full conjectured range.",
+  "source_digest": "20bb8f51f4ec724400c9504b2df7e72370c1b6609550d88f29a7dad5af0cc4b1",
+  "target_id": "proposition"
+}
